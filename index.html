@@ -1,0 +1,1121 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#146C94">
+  <meta name="description" content="楊梅高中圖書館新生利用教育互動網站：認識空間、借還書規則、入館禮儀與學習測驗。">
+  <title>楊梅高中圖書館新生利用教育</title>
+  <style>
+    :root {
+      --ink: #183153;
+      --muted: #567086;
+      --paper: #fffdf8;
+      --white: #ffffff;
+      --sky: #e7f8ff;
+      --cyan: #19b5d8;
+      --blue: #146c94;
+      --navy: #0c4160;
+      --purple: #7357c7;
+      --purple-soft: #eee9ff;
+      --yellow: #ffd85a;
+      --yellow-soft: #fff4bc;
+      --coral: #f2685b;
+      --coral-soft: #fff0ed;
+      --green: #16856b;
+      --green-soft: #e8faf3;
+      --line: #d9e6ec;
+      --shadow: 0 14px 35px rgba(24, 49, 83, .12);
+      --shadow-sm: 0 6px 18px rgba(24, 49, 83, .10);
+      --radius: 24px;
+      --header-h: 74px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 24px); }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 2%, rgba(255, 216, 90, .38), transparent 26rem),
+        radial-gradient(circle at 95% 16%, rgba(25, 181, 216, .18), transparent 26rem),
+        var(--paper);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+      font-size: 18px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    img { max-width: 100%; }
+    :focus-visible { outline: 4px solid var(--yellow); outline-offset: 3px; }
+    ::selection { color: var(--navy); background: var(--yellow); }
+
+    .skip-link {
+      position: fixed;
+      z-index: 999;
+      left: 16px;
+      top: -70px;
+      padding: 10px 18px;
+      border-radius: 0 0 12px 12px;
+      color: white;
+      background: var(--navy);
+      transition: top .2s ease;
+    }
+    .skip-link:focus { top: 0; }
+
+    .reading-bar {
+      position: fixed;
+      z-index: 101;
+      inset: 0 0 auto;
+      height: 5px;
+      background: rgba(255,255,255,.25);
+    }
+    .reading-bar span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--yellow), var(--coral), var(--cyan));
+      transition: width .12s linear;
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 100;
+      top: 0;
+      min-height: var(--header-h);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 10px clamp(18px, 4vw, 64px);
+      color: white;
+      background: rgba(12, 65, 96, .96);
+      box-shadow: 0 8px 28px rgba(12, 65, 96, .18);
+      backdrop-filter: blur(14px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: max-content;
+      text-decoration: none;
+      font-weight: 900;
+      letter-spacing: .04em;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border: 2px solid rgba(255,255,255,.65);
+      border-radius: 15px 15px 11px 11px;
+      color: var(--navy);
+      background: var(--yellow);
+      box-shadow: inset -6px -6px 0 rgba(242,104,91,.16);
+      font-size: 25px;
+    }
+    .brand small { display: block; opacity: .76; font-size: 12px; line-height: 1.25; font-weight: 700; }
+    .header-actions { display: flex; gap: 10px; margin-left: auto; }
+    .icon-btn, .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 46px;
+      min-height: 46px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,.32);
+      border-radius: 14px;
+      color: white;
+      background: rgba(255,255,255,.09);
+      font-weight: 800;
+    }
+    .icon-btn[aria-pressed="true"] { color: var(--navy); background: var(--yellow); }
+    .menu-btn { display: none; }
+
+    .site-nav { margin-left: auto; }
+    .site-nav ul { display: flex; gap: 4px; padding: 0; margin: 0; list-style: none; }
+    .site-nav a {
+      display: block;
+      padding: 9px 11px;
+      border-radius: 11px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 800;
+      opacity: .82;
+    }
+    .site-nav a:hover, .site-nav a.active { color: var(--navy); background: var(--yellow); opacity: 1; }
+
+    main { overflow: clip; }
+    .container { width: min(1160px, calc(100% - 36px)); margin-inline: auto; }
+    .section { position: relative; padding: clamp(68px, 9vw, 118px) 0; }
+    .section:nth-of-type(even) { background: rgba(231,248,255,.48); }
+
+    .hero {
+      position: relative;
+      min-height: calc(100svh - var(--header-h));
+      display: grid;
+      align-items: center;
+      padding: clamp(56px, 8vw, 100px) 0;
+      isolation: isolate;
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border-radius: 50%;
+      filter: blur(1px);
+    }
+    .hero::before { width: 330px; height: 330px; right: -100px; top: 8%; background: rgba(115,87,199,.16); }
+    .hero::after { width: 230px; height: 230px; left: -80px; bottom: 0; background: rgba(242,104,91,.13); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(360px, .82fr); gap: clamp(36px, 7vw, 86px); align-items: center; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      color: var(--blue);
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: .14em;
+    }
+    .eyebrow::before { content: ""; width: 36px; height: 5px; border-radius: 9px; background: var(--coral); }
+    h1, h2, h3 { margin-top: 0; line-height: 1.24; }
+    h1 { margin-bottom: 22px; font-size: clamp(42px, 7vw, 78px); letter-spacing: -.045em; }
+    h1 span { display: block; color: var(--blue); }
+    h2 { margin-bottom: 16px; font-size: clamp(34px, 4.8vw, 54px); letter-spacing: -.025em; }
+    h3 { font-size: clamp(22px, 2.5vw, 29px); }
+    .hero-copy > p { max-width: 650px; margin: 0 0 30px; color: var(--muted); font-size: clamp(18px, 2vw, 22px); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 50px;
+      padding: 11px 20px;
+      border: 2px solid transparent;
+      border-radius: 15px;
+      text-decoration: none;
+      font-weight: 900;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .btn-primary { color: white; background: var(--blue); }
+    .btn-coral { color: white; background: var(--coral); }
+    .btn-light { border-color: var(--line); background: white; }
+    .btn-small { min-height: 42px; padding: 7px 14px; font-size: 16px; }
+    .btn[disabled] { cursor: not-allowed; transform: none; box-shadow: none; opacity: .55; }
+
+    .hero-visual { position: relative; min-height: 480px; display: grid; place-items: center; }
+    .book-stack { position: relative; width: min(420px, 94%); height: 380px; }
+    .book {
+      position: absolute;
+      left: 7%;
+      width: 86%;
+      height: 92px;
+      border: 4px solid var(--ink);
+      border-radius: 14px 24px 24px 14px;
+      box-shadow: 8px 9px 0 rgba(24,49,83,.11);
+    }
+    .book::before { content: ""; position: absolute; inset: 12px 18px 12px auto; width: 16px; border-left: 4px solid rgba(24,49,83,.32); border-right: 4px solid rgba(24,49,83,.32); }
+    .book::after { content: attr(data-label); position: absolute; left: 28px; top: 23px; font-size: 22px; font-weight: 900; letter-spacing: .08em; }
+    .book-one { top: 34px; left: 1%; color: var(--navy); background: var(--yellow); transform: rotate(-5deg); }
+    .book-two { top: 130px; left: 12%; color: white; background: var(--cyan); transform: rotate(3deg); }
+    .book-three { top: 230px; left: 2%; color: white; background: var(--purple); transform: rotate(-2deg); }
+    .book-card {
+      position: absolute;
+      right: -10px;
+      bottom: -6px;
+      width: 175px;
+      padding: 18px;
+      border: 3px solid var(--ink);
+      border-radius: 23px;
+      background: white;
+      box-shadow: var(--shadow);
+      transform: rotate(4deg);
+    }
+    .book-card strong { display: block; color: var(--coral); font-size: 34px; line-height: 1; }
+    .book-card span { color: var(--muted); font-size: 15px; font-weight: 800; }
+    .hero-badge {
+      position: absolute;
+      left: 2%;
+      bottom: 6%;
+      padding: 10px 16px;
+      border-radius: 999px;
+      color: var(--navy);
+      background: white;
+      box-shadow: var(--shadow-sm);
+      font-weight: 900;
+      transform: rotate(-4deg);
+    }
+
+    .identity-card {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.2fr auto;
+      gap: 14px;
+      align-items: end;
+      margin-top: 10px;
+      padding: 20px;
+      border: 2px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255,255,255,.92);
+      box-shadow: var(--shadow-sm);
+    }
+    .identity-card .identity-title { align-self: center; }
+    .identity-title strong { display: block; font-size: 21px; }
+    .identity-title span { color: var(--muted); font-size: 14px; }
+    .field label { display: block; margin-bottom: 5px; font-size: 15px; font-weight: 900; }
+    .field input, .field textarea {
+      width: 100%;
+      min-height: 50px;
+      padding: 10px 13px;
+      border: 2px solid #bfd0d9;
+      border-radius: 13px;
+      color: var(--ink);
+      background: white;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--blue); outline: 3px solid rgba(25,181,216,.2); }
+
+    .section-head { max-width: 790px; margin-bottom: 40px; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 20px; }
+    .kicker { color: var(--coral); font-size: 16px; font-weight: 900; letter-spacing: .12em; }
+    .section-number { color: var(--cyan); }
+    .content-card { border: 2px solid var(--line); border-radius: var(--radius); background: white; box-shadow: var(--shadow); }
+
+    .floor-tabs { display: grid; grid-template-columns: 280px 1fr; min-height: 430px; overflow: hidden; }
+    .tab-list { display: flex; flex-direction: column; gap: 9px; padding: 24px; background: var(--navy); }
+    .tab-list button {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      width: 100%;
+      padding: 16px;
+      border: 0;
+      border-radius: 15px;
+      color: white;
+      background: transparent;
+      text-align: left;
+      font-weight: 900;
+    }
+    .tab-list button[aria-selected="true"] { color: var(--navy); background: var(--yellow); }
+    .tab-list .tab-icon { font-size: 25px; }
+    .tab-panels { position: relative; padding: clamp(28px, 5vw, 56px); }
+    .tab-panel[hidden] { display: none; }
+    .place-title { display: flex; align-items: center; gap: 15px; }
+    .place-number {
+      display: grid;
+      place-items: center;
+      flex: 0 0 62px;
+      height: 62px;
+      border-radius: 19px;
+      color: white;
+      background: var(--coral);
+      font-size: 26px;
+      font-weight: 900;
+      transform: rotate(-3deg);
+    }
+    .chip-list { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 28px 0; list-style: none; }
+    .chip-list li { padding: 8px 13px; border-radius: 999px; color: var(--blue); background: var(--sky); font-weight: 800; }
+    .notice {
+      display: flex;
+      gap: 14px;
+      padding: 18px;
+      border-left: 6px solid var(--coral);
+      border-radius: 0 15px 15px 0;
+      color: #74382f;
+      background: var(--coral-soft);
+    }
+    .notice strong { color: #a82d24; }
+
+    .quick-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 24px; }
+    .fact { padding: 23px; border-radius: 20px; background: white; box-shadow: var(--shadow-sm); }
+    .fact .fact-icon { font-size: 30px; }
+    .fact strong { display: block; margin-top: 5px; color: var(--blue); font-size: 26px; }
+    .fact span { color: var(--muted); }
+
+    .loan-journey {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      padding: 24px;
+      margin-bottom: 26px;
+    }
+    .journey-step {
+      position: relative;
+      min-height: 130px;
+      padding: 19px;
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      color: var(--ink);
+      background: white;
+      text-align: left;
+      transition: transform .18s ease, border-color .18s ease;
+    }
+    .journey-step:hover, .journey-step.active { transform: translateY(-4px); border-color: var(--purple); }
+    .journey-step.active { background: var(--purple-soft); }
+    .journey-step:not(:last-child)::after { content: "→"; position: absolute; z-index: 2; right: -22px; top: 42px; color: var(--coral); font-size: 28px; font-weight: 900; }
+    .journey-step .step-num { display: block; color: var(--coral); font-size: 14px; font-weight: 900; letter-spacing: .08em; }
+    .journey-step strong { display: block; margin-top: 4px; font-size: 19px; }
+    .journey-detail { min-height: 100px; padding: 24px; margin-bottom: 24px; border-radius: 18px; background: var(--purple-soft); }
+    .journey-detail p { margin: 0; }
+
+    .rule-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .rule-card { position: relative; min-height: 185px; padding: 22px; overflow: hidden; border: 2px solid var(--line); border-radius: 19px; background: white; }
+    .rule-card::after { content: ""; position: absolute; width: 80px; height: 80px; right: -30px; bottom: -30px; border-radius: 50%; background: var(--sky); }
+    .rule-card strong { display: block; margin: 8px 0 5px; font-size: 24px; }
+    .rule-card p { margin: 0; color: var(--muted); font-size: 16px; }
+    .rule-icon { font-size: 30px; }
+    .rule-card.coral::after { background: var(--coral-soft); }
+    .rule-card.yellow::after { background: var(--yellow-soft); }
+    .rule-card.green::after { background: var(--green-soft); }
+
+    .renew-box { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 28px; }
+    .info-box { padding: 25px; border-radius: 20px; background: var(--green-soft); }
+    .info-box.warning { background: var(--coral-soft); }
+    .info-box h3 { margin-bottom: 8px; }
+    .info-box p { margin: 0; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .filter-btn { min-height: 44px; padding: 8px 16px; border: 2px solid var(--line); border-radius: 999px; color: var(--ink); background: white; font-weight: 900; }
+    .filter-btn.active { border-color: var(--blue); color: white; background: var(--blue); }
+    .rules-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .rules-list article { display: flex; gap: 15px; padding: 20px; border: 2px solid var(--line); border-radius: 18px; background: white; transition: transform .18s ease; }
+    .rules-list article:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .rules-list article[hidden] { display: none; }
+    .rule-status { display: grid; place-items: center; flex: 0 0 46px; height: 46px; border-radius: 14px; font-size: 22px; }
+    .status-no { color: #9f2c24; background: var(--coral-soft); }
+    .status-info { color: var(--blue); background: var(--sky); }
+    .status-yes { color: var(--green); background: var(--green-soft); }
+    .rule-text strong { display: block; margin-bottom: 4px; font-size: 19px; }
+    .rule-text p { margin: 0; color: var(--muted); font-size: 16px; }
+
+    .read-check {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 30px;
+      padding: 20px;
+      border: 2px dashed #b7ceda;
+      border-radius: 18px;
+      background: rgba(255,255,255,.68);
+    }
+    .read-check p { margin: 0; }
+    .mark-read[aria-pressed="true"] { color: white; background: var(--green); }
+
+    .faq-list { display: grid; gap: 12px; }
+    details { border: 2px solid var(--line); border-radius: 18px; background: white; overflow: hidden; }
+    summary { position: relative; padding: 20px 58px 20px 20px; cursor: pointer; list-style: none; font-weight: 900; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; position: absolute; right: 20px; top: 14px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; color: white; background: var(--purple); font-size: 25px; }
+    details[open] { border-color: var(--purple); box-shadow: var(--shadow-sm); }
+    details[open] summary::after { content: "−"; background: var(--coral); }
+    details .answer { padding: 0 20px 20px; color: var(--muted); }
+    details .answer p { margin: 0; }
+    .mini-flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+    .mini-flow span { padding: 7px 10px; border-radius: 10px; color: var(--navy); background: var(--yellow-soft); font-weight: 800; }
+    .mini-flow i { color: var(--coral); font-style: normal; font-weight: 900; }
+
+    .learning-progress {
+      position: fixed;
+      z-index: 90;
+      right: 18px;
+      bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 15px;
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      background: white;
+      box-shadow: var(--shadow);
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .learning-dots { display: flex; gap: 5px; }
+    .learning-dots span { width: 10px; height: 10px; border-radius: 50%; background: #d4e1e7; }
+    .learning-dots span.done { background: var(--green); }
+
+    .quiz-shell { padding: clamp(22px, 4vw, 42px); }
+    .quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 26px; }
+    .quiz-top p { margin: 0; color: var(--muted); }
+    .quiz-count { min-width: max-content; padding: 8px 14px; border-radius: 999px; color: var(--blue); background: var(--sky); font-weight: 900; }
+    .quiz-questions { display: grid; gap: 18px; }
+    fieldset { min-width: 0; margin: 0; padding: 22px; border: 2px solid var(--line); border-radius: 19px; }
+    fieldset.correct { border-color: var(--green); background: var(--green-soft); }
+    fieldset.wrong { border-color: var(--coral); background: var(--coral-soft); }
+    legend { max-width: 100%; padding: 0 8px; font-weight: 900; }
+    .q-number { color: var(--coral); }
+    .options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+    .option { position: relative; display: flex; align-items: flex-start; gap: 11px; min-height: 58px; padding: 13px; border: 2px solid var(--line); border-radius: 14px; background: white; cursor: pointer; }
+    .option:hover { border-color: var(--cyan); }
+    .option input { flex: 0 0 auto; width: 20px; height: 20px; margin-top: 4px; accent-color: var(--blue); }
+    .feedback { min-height: 28px; margin: 10px 0 0; font-size: 15px; font-weight: 800; }
+    .quiz-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 26px; }
+    .form-message { color: var(--coral); font-weight: 800; }
+    .score-panel { display: none; grid-template-columns: auto 1fr; gap: 24px; align-items: center; margin-top: 28px; padding: 25px; border-radius: 22px; color: white; background: linear-gradient(135deg, var(--navy), var(--purple)); }
+    .score-panel.show { display: grid; animation: pop .4s ease; }
+    .score-ring { display: grid; place-items: center; width: 126px; height: 126px; border: 10px solid rgba(255,255,255,.25); border-top-color: var(--yellow); border-radius: 50%; }
+    .score-ring strong { font-size: 36px; line-height: 1; }
+    .score-ring span { font-size: 14px; }
+    .score-copy h3 { margin-bottom: 6px; }
+    .score-copy p { margin: 0; opacity: .88; }
+
+    .submit-card { display: grid; grid-template-columns: 1fr .9fr; gap: 30px; padding: clamp(24px, 4vw, 42px); }
+    .submit-card textarea { min-height: 150px; resize: vertical; }
+    .submit-side { padding: 24px; border-radius: 20px; background: var(--sky); }
+    .submit-side h3 { margin-bottom: 8px; }
+    .submit-side ul { padding-left: 1.2em; margin: 10px 0 20px; }
+    .submit-status { min-height: 30px; margin-top: 12px; font-weight: 900; }
+    .submit-status.success { color: var(--green); }
+    .submit-status.error { color: #a82d24; }
+
+    footer { padding: 38px 18px 92px; color: white; background: var(--navy); text-align: center; }
+    footer p { margin: 4px 0; }
+    footer .small { opacity: .68; font-size: 14px; }
+
+    .toast { position: fixed; z-index: 300; left: 50%; bottom: 26px; max-width: calc(100% - 30px); padding: 12px 18px; border-radius: 13px; color: white; background: var(--ink); box-shadow: var(--shadow); transform: translate(-50%, 120px); opacity: 0; transition: .25s ease; font-weight: 800; }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    .confetti { pointer-events: none; position: fixed; z-index: 250; inset: 0; overflow: hidden; }
+    .confetti i { position: absolute; top: -30px; width: 11px; height: 22px; animation: fall 1.8s linear forwards; }
+    @keyframes fall { to { transform: translate(var(--drift), 105vh) rotate(780deg); } }
+    @keyframes pop { 0% { transform: scale(.96); opacity: .2; } 100% { transform: scale(1); opacity: 1; } }
+
+    @media (max-width: 980px) {
+      :root { --header-h: 68px; }
+      body { font-size: 17px; }
+      .menu-btn { display: inline-flex; }
+      .site-nav { position: absolute; left: 18px; right: 18px; top: calc(100% + 8px); display: none; padding: 10px; border-radius: 17px; background: var(--navy); box-shadow: var(--shadow); }
+      .site-nav.open { display: block; }
+      .site-nav ul { flex-direction: column; }
+      .site-nav a { padding: 12px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 400px; }
+      .identity-card { grid-template-columns: repeat(3, 1fr); }
+      .identity-card .identity-title { grid-column: 1 / -1; }
+      .identity-card .btn { grid-column: 1 / -1; }
+      .rule-grid { grid-template-columns: repeat(2, 1fr); }
+      .loan-journey { grid-template-columns: repeat(2, 1fr); }
+      .journey-step::after { display: none; }
+      .submit-card { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      .container { width: min(100% - 24px, 1160px); }
+      .header-actions { margin-left: auto; }
+      .brand-text { max-width: 140px; line-height: 1.15; font-size: 14px; }
+      .brand small { display: none; }
+      h1 { font-size: clamp(40px, 12vw, 58px); }
+      .hero { min-height: auto; padding-top: 44px; }
+      .hero-visual { min-height: 340px; }
+      .book-stack { height: 320px; }
+      .book { height: 76px; }
+      .book::after { top: 17px; left: 18px; font-size: 18px; }
+      .book-one { top: 22px; }
+      .book-two { top: 105px; }
+      .book-three { top: 190px; }
+      .book-card { right: 0; bottom: 5px; width: 145px; }
+      .identity-card { grid-template-columns: 1fr 1fr; }
+      .identity-card .field:last-of-type { grid-column: 1 / -1; }
+      .floor-tabs { grid-template-columns: 1fr; }
+      .tab-list { flex-direction: row; overflow-x: auto; padding: 12px; }
+      .tab-list button { min-width: max-content; padding: 12px; }
+      .quick-facts, .renew-box { grid-template-columns: 1fr; }
+      .rule-grid, .rules-list, .options { grid-template-columns: 1fr; }
+      .loan-journey { grid-template-columns: 1fr; }
+      .score-panel { grid-template-columns: 1fr; text-align: center; }
+      .score-ring { margin-inline: auto; }
+      .learning-progress { right: 10px; bottom: 10px; }
+    }
+
+    @media (max-width: 450px) {
+      .icon-btn .sound-label { display: none; }
+      .hero-actions .btn { width: 100%; }
+      .identity-card { grid-template-columns: 1fr; }
+      .identity-card .field:last-of-type { grid-column: auto; }
+      .book-card { transform: rotate(2deg) scale(.9); }
+      .read-check .btn { width: 100%; }
+      fieldset { padding: 17px 12px; }
+      .quiz-shell { padding: 18px 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+
+    @media print {
+      .site-header, .reading-bar, .hero-visual, .learning-progress, .hero-actions, .read-check, .filter-bar, .quiz-actions, .submit-side, footer { display: none !important; }
+      body { color: #000; background: #fff; font-size: 12pt; }
+      .section { padding: 24px 0; break-inside: avoid; }
+      .content-card, details, fieldset { box-shadow: none; border-color: #777; }
+      details .answer { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <div class="reading-bar" aria-hidden="true"><span id="readingBar"></span></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="回到頁首">
+      <span class="brand-mark" aria-hidden="true">冊</span>
+      <span class="brand-text">楊梅高中圖書館<small>新生利用教育</small></span>
+    </a>
+    <nav class="site-nav" id="siteNav" aria-label="主要導覽">
+      <ul>
+        <li><a href="#tour">環境</a></li>
+        <li><a href="#borrow">借閱</a></li>
+        <li><a href="#rules">規範</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#quiz">測驗</a></li>
+        <li><a href="#submit">提交</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="soundToggle" type="button" aria-pressed="false" title="開啟或關閉音效"><span aria-hidden="true">♪</span><span class="sound-label"> 音效</span></button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="開啟選單">☰</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">115 學年｜新生任務</p>
+          <h1>楊梅高中<span>圖書館新生利用教育</span></h1>
+          <p>從空間探索、找書借閱到入館禮儀，用自己的步調完成導覽，最後挑戰 10 題小測驗！</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#tour">開始探索 <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-light" href="#quiz">直接前往測驗</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="由三本彩色書籍組成的裝飾插圖">
+          <div class="book-stack" aria-hidden="true">
+            <div class="book book-one" data-label="探索空間"></div>
+            <div class="book book-two" data-label="借閱知識"></div>
+            <div class="book book-three" data-label="閱讀素養"></div>
+            <div class="book-card"><strong>10</strong><span>題任務等你挑戰</span></div>
+          </div>
+          <div class="hero-badge">📚 今天，成為圖書館達人</div>
+        </div>
+
+        <form class="identity-card" id="identityForm" novalidate>
+          <div class="identity-title"><strong>先領取你的探索證</strong><span>資料只會在最後提交時送出</span></div>
+          <div class="field"><label for="studentClass">班級</label><input id="studentClass" name="studentClass" autocomplete="organization-title" maxlength="20" placeholder="例如：101" required></div>
+          <div class="field"><label for="seatNumber">座號</label><input id="seatNumber" name="seatNumber" inputmode="numeric" maxlength="3" placeholder="例如：08" required></div>
+          <div class="field"><label for="studentName">姓名</label><input id="studentName" name="studentName" autocomplete="name" maxlength="30" placeholder="請輸入姓名" required></div>
+          <a class="btn btn-coral" href="#tour">出發</a>
+        </form>
+      </div>
+    </section>
+
+    <section class="section track-section" id="tour" data-track="環境導覽">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">MISSION 01</span>
+          <h2><span class="section-number">01.</span> 先認識你的閱讀基地</h2>
+          <p>點選樓層標籤，看看每個空間能做什麼。</p>
+        </div>
+
+        <div class="content-card floor-tabs">
+          <div class="tab-list" role="tablist" aria-label="館舍樓層">
+            <button id="tab-library1" role="tab" aria-selected="true" aria-controls="panel-library1" data-tab="library1"><span class="tab-icon" aria-hidden="true">🧭</span>圖書館 1 樓</button>
+            <button id="tab-library2" role="tab" aria-selected="false" aria-controls="panel-library2" data-tab="library2"><span class="tab-icon" aria-hidden="true">📚</span>圖書館 2 樓</button>
+            <button id="tab-qiming" role="tab" aria-selected="false" aria-controls="panel-qiming" data-tab="qiming"><span class="tab-icon" aria-hidden="true">🎨</span>啟明樓</button>
+          </div>
+          <div class="tab-panels">
+            <div class="tab-panel" id="panel-library1" role="tabpanel" aria-labelledby="tab-library1">
+              <div class="place-title"><span class="place-number">1F</span><div><h3>服務與探索的起點</h3><p>進出、借還與查詢都從這裡開始。</p></div></div>
+              <ul class="chip-list"><li>辦公區</li><li>讀者服務櫃台</li><li>期刊區</li><li>資訊檢索區</li><li>梅高特藏區</li><li>討論室</li><li>閱讀區</li></ul>
+              <div class="notice"><span aria-hidden="true">💡</span><div><strong>借書與還書都在一樓櫃台辦理。</strong><br>當月期刊、梅高特藏資料僅限館內閱讀。</div></div>
+            </div>
+            <div class="tab-panel" id="panel-library2" role="tabpanel" aria-labelledby="tab-library2" hidden>
+              <div class="place-title"><span class="place-number">2F</span><div><h3>書庫與安靜閱讀區</h3><p>查到想讀的書後，到二樓找書、取書。</p></div></div>
+              <ul class="chip-list"><li>書庫</li><li>閱讀區</li><li>過期期刊</li><li>漫畫閱讀區</li></ul>
+              <div class="notice"><span aria-hidden="true">📌</span><div><strong>二樓漫畫只限館內閱讀，不開放外借。</strong><br>過期期刊會移到二樓書庫，供讀者外借。</div></div>
+            </div>
+            <div class="tab-panel" id="panel-qiming" role="tabpanel" aria-labelledby="tab-qiming" hidden>
+              <div class="place-title"><span class="place-number">啟</span><div><h3>啟明樓的特色空間</h3><p>閱讀之外，也能遇見學習與藝術。</p></div></div>
+              <ul class="chip-list"><li>1 樓｜喜閱學堂</li><li>4 樓｜紅土藝術空間</li></ul>
+              <div class="notice"><span aria-hidden="true">✨</span><div><strong>記憶小口訣：一樓喜閱，四樓藝術。</strong><br>這兩處位於啟明樓，不在圖書館館舍內。</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-facts" aria-label="開放時間重點">
+          <div class="fact"><span class="fact-icon" aria-hidden="true">🕗</span><strong>08:00–16:00</strong><span>圖書館館舍開放時間</span></div>
+          <div class="fact"><span class="fact-icon" aria-hidden="true">🔧</span><strong>第 8 堂</strong><span>館務處理時間；未上輔導課者可入館自習</span></div>
+          <div class="fact"><span class="fact-icon" aria-hidden="true">🧹</span><strong>打掃時間</strong><span>不得入館；例外需獲導師同意</span></div>
+        </div>
+
+        <div class="read-check"><p><strong>看完了嗎？</strong> 標記完成，累積你的探索進度。</p><button class="btn btn-light mark-read" type="button" aria-pressed="false">○ 標記本節已讀</button></div>
+      </div>
+    </section>
+
+    <section class="section track-section" id="borrow" data-track="借閱規則">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">MISSION 02</span>
+          <h2><span class="section-number">02.</span> 找書、借書，一次上手</h2>
+          <p>依序點擊流程卡片，完成一次完整的找書任務。</p>
+        </div>
+
+        <div class="content-card loan-journey" aria-label="圖書查詢流程">
+          <button class="journey-step active" type="button" data-detail="從楊梅高中學校首頁進入圖書館網頁；查詢線上資源、電子書也從學校首頁進入。"><span class="step-num">STEP 01</span><strong>楊梅高中<br>圖書館網頁</strong></button>
+          <button class="journey-step" type="button" data-detail="在圖書館網頁點選「館藏圖書查詢」，進入本校圖書查詢系統。"><span class="step-num">STEP 02</span><strong>館藏圖書查詢</strong></button>
+          <button class="journey-step" type="button" data-detail="輸入書名、作者、關鍵字或 ISBN 等資訊，縮小查找範圍。"><span class="step-num">STEP 03</span><strong>選擇關鍵字、ISBN 等</strong></button>
+          <button class="journey-step" type="button" data-detail="開始查詢，確認館藏位置後，由一樓入館、到二樓書庫找書／取書，再回一樓櫃台辦理借閱。"><span class="step-num">STEP 04</span><strong>開始查詢</strong></button>
+        </div>
+        <div class="journey-detail" id="journeyDetail" aria-live="polite"><p>從楊梅高中學校首頁進入圖書館網頁；查詢線上資源、電子書也從學校首頁進入。</p></div>
+
+        <div class="rule-grid" aria-label="借閱核心規則">
+          <article class="rule-card yellow"><span class="rule-icon" aria-hidden="true">🪪</span><strong>攜帶學生證</strong><p>借書時請攜帶學生證，並在開放日 16:00 前完成程序。</p></article>
+          <article class="rule-card"><span class="rule-icon" aria-hidden="true">📘</span><strong>最多 4 本</strong><p>每位學生一次最多借閱 4 本圖書。</p></article>
+          <article class="rule-card green"><span class="rule-icon" aria-hidden="true">🗓️</span><strong>借期 2 週</strong><p>每本書借期為兩週，記得留意到期日。</p></article>
+          <article class="rule-card coral"><span class="rule-icon" aria-hidden="true">↩️</span><strong>一樓歸還</strong><p>到期前至一樓讀者服務櫃台辦理還書。</p></article>
+        </div>
+
+        <div class="renew-box">
+          <article class="info-box"><h3>想多讀兩週？</h3><p>請在<strong>到期日前 1～2 日</strong>，親自到圖書館或使用圖書查詢系統辦理續借；續借期為 2 週。</p></article>
+          <article class="info-box warning"><h3>逾期會怎樣？</h3><p>逾期歸還將暫停借閱權。<strong>每本書累計逾期幾天，就暫停借閱幾天</strong>，請盡快歸還。</p></article>
+        </div>
+
+        <div class="read-check"><p><strong>記住 4 本、2 週了嗎？</strong> 下一關會考喔！</p><button class="btn btn-light mark-read" type="button" aria-pressed="false">○ 標記本節已讀</button></div>
+      </div>
+    </section>
+
+    <section class="section track-section" id="rules" data-track="使用規範">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">MISSION 03</span>
+          <h2><span class="section-number">03.</span> 在館內，這樣做最可以</h2>
+          <p>用分類按鈕快速查看設備、館藏與入館規範。所有教材細節都收錄在這裡。</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="規則分類篩選">
+          <button class="filter-btn active" type="button" data-filter="all">全部規則</button>
+          <button class="filter-btn" type="button" data-filter="space">空間禮儀</button>
+          <button class="filter-btn" type="button" data-filter="resource">館藏資源</button>
+          <button class="filter-btn" type="button" data-filter="device">設備服務</button>
+          <button class="filter-btn" type="button" data-filter="entry">入館申請</button>
+        </div>
+
+        <div class="rules-list" id="rulesList">
+          <article data-category="space"><span class="rule-status status-no" aria-hidden="true">×</span><div class="rule-text"><strong>館內不得使用手機</strong><p>教師授課所需除外。</p></div></article>
+          <article data-category="resource"><span class="rule-status status-info" aria-hidden="true">冊</span><div class="rule-text"><strong>期刊與報紙</strong><p>一樓當月期刊不外借；過期期刊移至二樓供外借。一樓陳列當日報紙，至少保存最近二週供查閱。</p></div></article>
+          <article data-category="resource"><span class="rule-status status-info" aria-hidden="true">＠</span><div class="rule-text"><strong>線上資源與電子書</strong><p>從學校首頁點選進入閱讀和借用；部分資源限校內閱讀。</p></div></article>
+          <article data-category="device"><span class="rule-status status-no" aria-hidden="true">!</span><div class="rule-text"><strong>資訊檢索電腦</strong><p>不可連線任何不當網頁；經查證、記錄後，依校規處警告以上處分。</p></div></article>
+          <article data-category="device"><span class="rule-status status-info" aria-hidden="true">印</span><div class="rule-text"><strong>影印與列印</strong><p>自備餘額 10 元以上的悠遊卡；黑白每頁 2 元，彩色每頁 6 元。</p></div></article>
+          <article data-category="device"><span class="rule-status status-yes" aria-hidden="true">掃</span><div class="rule-text"><strong>掃描免費</strong><p>自備餘額 10 元以上的悠遊卡，只需過卡，無需付費。</p></div></article>
+          <article data-category="resource"><span class="rule-status status-info" aria-hidden="true">梅</span><div class="rule-text"><strong>梅高特藏區</strong><p>陳列《梅岡風》、最近幾屆畢業紀念冊、《梅高青年》等刊物，不開放外借。</p></div></article>
+          <article data-category="resource"><span class="rule-status status-no" aria-hidden="true">漫</span><div class="rule-text"><strong>漫畫只限館內閱讀</strong><p>二樓漫畫書籍僅供在館閱讀，不開放外借。</p></div></article>
+          <article data-category="resource"><span class="rule-status status-info" aria-hidden="true">♫</span><div class="rule-text"><strong>一樓公播內容</strong><p>一樓播放公播音樂；中午播放 25 分鐘新聞，每天播放不同頻道。</p></div></article>
+          <article data-category="resource"><span class="rule-status status-info" aria-hidden="true">▶</span><div class="rule-text"><strong>影音光碟</strong><p>公播版限教職員工借用。學生可借家用版，但不得公播使用。</p></div></article>
+          <article data-category="space"><span class="rule-status status-no" aria-hidden="true">飲</span><div class="rule-text"><strong>食物、飲料與書包不得入館</strong><p>包含礦泉水；自己的書可以帶入，但書包與任何飲食都不行。</p></div></article>
+          <article data-category="space"><span class="rule-status status-no" aria-hidden="true">靜</span><div class="rule-text"><strong>維持安靜與整潔</strong><p>不可大聲喧嘩、製造髒亂或奔跑；不可把椅子當玩樂工具，也不得破壞公物。</p></div></article>
+          <article data-category="entry"><span class="rule-status status-info" aria-hidden="true">證</span><div class="rule-text"><strong>上課時間入館</strong><p>須攜學生證登記並獲教師同意；未帶學生證者不得留館。個人使用需由導師或任課老師簽署洽公證明。</p></div></article>
+          <article data-category="entry"><span class="rule-status status-info" aria-hidden="true">班</span><div class="rule-text"><strong>班級借用</strong><p>需導師同意，由班長或圖書股長提前預約；同一時段原則上一班使用，教師借用優先。</p></div></article>
+          <article data-category="space"><span class="rule-status status-no" aria-hidden="true">用</span><div class="rule-text"><strong>空間限閱讀相關活動</strong><p>全館所有區域不外借做海報、製作畢業紀念冊等非閱讀活動。</p></div></article>
+          <article data-category="space"><span class="rule-status status-info" aria-hidden="true">安</span><div class="rule-text"><strong>安全系統與使用權</strong><p>全區設有監控與圖書 RFID 安全系統。不當使用時，圖書館有權暫停學生使用權利。</p></div></article>
+        </div>
+
+        <div class="notice" style="margin-top:24px"><span aria-hidden="true">🕛</span><div><strong>午休原則上請回教室休息。</strong><br>若有急事，須有導師同意文件才能留館；圖書館不會開立到館或消除缺曠紀錄的任何證明。</div></div>
+
+        <div class="read-check"><p><strong>規則不是限制，而是一起守護閱讀空間。</strong></p><button class="btn btn-light mark-read" type="button" aria-pressed="false">○ 標記本節已讀</button></div>
+      </div>
+    </section>
+
+    <section class="section track-section" id="faq" data-track="常見問題">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">MISSION 04</span>
+          <h2><span class="section-number">04.</span> 新生最常問的 11 件事</h2>
+          <p>點開問題看答案；遇到其他狀況，可洽圖書館人員或至圖書館網站查詢。</p>
+        </div>
+
+        <div class="faq-list">
+          <details><summary>Q01｜一次可以借幾本？每本借多久？</summary><div class="answer"><p>每人最多借 4 本，每本借 2 週。若需延長，請於到期日前 1～2 日到館或上網辦理續借，續借期為 2 週。</p></div></details>
+          <details><summary>Q02｜如果我要找書，怎麼找？</summary><div class="answer"><p>使用本校圖書查詢系統：</p><div class="mini-flow"><span>楊梅高中圖書館網頁</span><i>→</i><span>館藏圖書查詢</span><i>→</i><span>選關鍵字、ISBN 等</span><i>→</i><span>開始查詢</span></div></div></details>
+          <details><summary>Q03｜借的書逾期了，怎麼辦？</summary><div class="answer"><p>請盡快歸還。每本書逾期歸還幾天，就暫停借閱權限幾天。</p></div></details>
+          <details><summary>Q04｜漫畫可以借回家看嗎？</summary><div class="answer"><p>不行。一樓當月期刊及二樓漫畫都只限館內閱讀。</p></div></details>
+          <details><summary>Q05｜如何申請使用圖書館？</summary><div class="answer"><p><strong>個人：</strong>上課時間入館須攜學生證登記，並由導師或任課老師簽署洽公證明。<br><strong>班級：</strong>需導師同意，由班長或圖書股長提前預約；同一時段以一班為原則，教師借用優先。</p></div></details>
+          <details><summary>Q06｜圖書館會借我影印卡嗎？</summary><div class="answer"><p>不會，請自備悠遊卡（餘額 10 元以上）。黑白影印／列印每頁 2 元，彩色每頁 6 元。</p></div></details>
+          <details><summary>Q07｜圖書館可以掃描資料嗎？</summary><div class="answer"><p>可以。使用館內事務機器掃描時要使用悠遊卡，只需過卡、不收費。</p></div></details>
+          <details><summary>Q08｜可以帶自己的書進館閱讀嗎？</summary><div class="answer"><p>可以，但不可攜帶書包，以及任何食物或飲料進入圖書館。</p></div></details>
+          <details><summary>Q09｜可以借學校 DVD 回家欣賞嗎？</summary><div class="answer"><p>學生可借家用版影片，但不得公播。公播版影片限教職員工借用於公播。</p></div></details>
+          <details><summary>Q10｜午休不想睡，可以到圖書館嗎？</summary><div class="answer"><p>沒有特殊原因時，午休仍請回教室休息。有急事須持導師同意文件才能留館；圖書館不會開立到館或消除缺曠紀錄的證明。</p></div></details>
+          <details><summary>Q11｜如何推薦圖書館購買新書？</summary><div class="answer"><p>進入本校新書推薦系統：</p><div class="mini-flow"><span>楊梅高中圖書館網頁</span><i>→</i><span>登入個人帳號</span><i>→</i><span>填寫推薦內容</span><i>→</i><span>圖書館審核</span></div></div></details>
+        </div>
+
+        <div class="read-check"><p><strong>FAQ 全部收進腦袋了嗎？</strong> 準備進入測驗！</p><button class="btn btn-light mark-read" type="button" aria-pressed="false">○ 標記本節已讀</button></div>
+      </div>
+    </section>
+
+    <section class="section track-section" id="quiz" data-track="知識測驗">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">FINAL MISSION</span>
+          <h2><span class="section-number">05.</span> 圖書館達人挑戰</h2>
+          <p>共 10 題單選題。全部作答後按下計分，就會立即看到答對題數與逐題提示。</p>
+        </div>
+
+        <form class="content-card quiz-shell" id="quizForm" novalidate>
+          <div class="quiz-top"><div><h3 style="margin-bottom:3px">10 題知識測驗</h3><p>每題 10 分，答錯也能從解說中再學一次。</p></div><span class="quiz-count" id="answeredCount">已回答 0 / 10</span></div>
+          <div class="quiz-questions">
+            <fieldset data-answer="b" data-explain="館舍開放時間為 08:00～16:00；第 8 堂為館務處理時間。"><legend><span class="q-number">01.</span> 圖書館館舍的開放時間是？</legend><div class="options"><label class="option"><input type="radio" name="q1" value="a">07:30～16:30</label><label class="option"><input type="radio" name="q1" value="b">08:00～16:00</label><label class="option"><input type="radio" name="q1" value="c">08:30～17:00</label><label class="option"><input type="radio" name="q1" value="d">全天開放</label></div><p class="feedback" aria-live="polite"></p></fieldset>
+            <fieldset data-answer="c" data-explain="圖書館二樓設有書庫與閱讀區；借書時先到二樓找書，再回一樓櫃台辦理。"><legend><span class="q-number">02.</span> 查到想借的館藏後，應到哪裡找書／取書？</legend><div class="options"><label class="option"><input type="radio" name="q2" value="a">啟明樓 1 樓</label><label class="option"><input type="radio" name="q2" value="b">圖書館 1 樓期刊區</label><label class="option"><input type="radio" name="q2" value="c">圖書館 2 樓書庫</label><label class="option"><input type="radio" name="q2" value="d">啟明樓 4 樓</label></div><p class="feedback" aria-live="polite"></p></fieldset>
+            <fieldset data-answer="a" data-explain="每人最多借 4 本，每本借期 2 週。"><legend><span class="q-number">03.</span> 每位學生一次最多借幾本、借多久？</legend><div class="options"><label class="option"><input type="radio" name="q3" value="a">4 本，2 週</label><label class="option"><input type="radio" name="q3" value="b">2 本，4 週</label><label class="option"><input type="radio" name="q3" value="c">6 本，1 週</label><label class="option"><input type="radio" name="q3" value="d">4 本，1 個月</label></div><p class="feedback" aria-live="polite"></p></fieldset>
+            <fieldset data-answer="d" data-explain="請於到期日前 1～2 日，到圖書館或利用圖書查詢系統辦理；續借期為 2 週。"><legend><span class="q-number">04.</span> 下列哪一項是正確的續借方式？</legend><div class="options"><label class="option"><input type="radio" name="q4" value="a">逾期後再辦，可延長 1 個月</label><label class="option"><input type="radio" name="q4" value="b">借書當天辦，可延長 1 週</label><label class="option"><input type="radio" name="q4" value="c">到期後 2 日內辦，不限次數</label><label class="option"><input type="radio" name="q4" value="d">到期前 1～2 日辦，續借 2 週</label></div><p class="feedback" aria-live="polite"></p></fieldset>
+            <fieldset data-answer="b" data-explain="每本書累計逾期幾天，該生就暫停借閱幾天。"><legend><span class="q-number">05.</span> 一本書逾期 3 天歸還，會有什麼結果？</legend><div class="options"><label class="option"><input type="radio" name="q5" value="a">罰款 30 元</label><label class="option"><input type="radio" name="q5" value="b">暫停借閱 3 天</label><label class="option"><input type="radio" name="q5" value="c">永久停止借閱</label><label class="option"><input type="radio" name="q5" value="d">沒有影響</label></div><p class="feedback" aria-live="polite"></p></fieldset>
+            <fieldset data-answer="c" data-explain="一樓當月期刊與二樓漫畫都只限館內閱讀，不開放外借。"><legend><span class="q-number">06.</span> 哪一組資料都不能借回家？</legend><div class="options"><label class="option"><input type="radio" name="q6" value="a">過期期刊、一般圖書</label><label class="option"><input type="radio" name="q6" value="b">家用版 DVD、一般圖書</label><label class="option"><input type="radio" name="q6" value="c">當月期刊、漫畫</label><label class="option"><input type="radio" name="q6" value="d">電子書、過期期刊</label></div><p class="feedback" aria-live="polite"></p></fieldset>
+            <fieldset data-answer="a" data-explain="影印與列印需自備餘額 10 元以上的悠遊卡；黑白每頁 2 元，彩色每頁 6 元。"><legend><span class="q-number">07.</span> 館內影印／列印的費用何者正確？</legend><div class="options"><label class="option"><input type="radio" name="q7" value="a">黑白 2 元、彩色 6 元／頁</label><label class="option"><input type="radio" name="q7" value="b">黑白免費、彩色 2 元／頁</label><label class="option"><input type="radio" name="q7" value="c">黑白 1 元、彩色 5 元／頁</label><label class="option"><input type="radio" name="q7" value="d">一律 10 元／頁</label></div><p class="feedback" aria-live="polite"></p></fieldset>
+            <fieldset data-answer="d" data-explain="掃描要自備悠遊卡，只需過卡，不需付費。"><legend><span class="q-number">08.</span> 使用圖書館事務機掃描資料時？</legend><div class="options"><label class="option"><input type="radio" name="q8" value="a">每頁 2 元</label><label class="option"><input type="radio" name="q8" value="b">每頁 6 元</label><label class="option"><input type="radio" name="q8" value="c">不需卡片也不收費</label><label class="option"><input type="radio" name="q8" value="d">需用悠遊卡過卡，但不收費</label></div><p class="feedback" aria-live="polite"></p></fieldset>
+            <fieldset data-answer="b" data-explain="上課時間入館須攜學生證登記並獲教師同意；未帶學生證者不得留館。"><legend><span class="q-number">09.</span> 學生上課時間進入圖書館，必須？</legend><div class="options"><label class="option"><input type="radio" name="q9" value="a">只要保持安靜即可</label><label class="option"><input type="radio" name="q9" value="b">攜學生證登記並獲教師同意</label><label class="option"><input type="radio" name="q9" value="c">向同學借學生證</label><label class="option"><input type="radio" name="q9" value="d">先到二樓找書</label></div><p class="feedback" aria-live="polite"></p></fieldset>
+            <fieldset data-answer="c" data-explain="圖書館不可攜帶書包與任何飲食，飲料也包含礦泉水。"><legend><span class="q-number">10.</span> 哪些物品不可帶入圖書館？</legend><div class="options"><label class="option"><input type="radio" name="q10" value="a">自己的課外書</label><label class="option"><input type="radio" name="q10" value="b">筆記本與鉛筆</label><label class="option"><input type="radio" name="q10" value="c">書包、食物與礦泉水</label><label class="option"><input type="radio" name="q10" value="d">學生證</label></div><p class="feedback" aria-live="polite"></p></fieldset>
+          </div>
+
+          <div class="quiz-actions"><button class="btn btn-primary" type="submit">✓ 完成作答並計分</button><button class="btn btn-light" type="button" id="resetQuiz">重新作答</button><span class="form-message" id="quizMessage" aria-live="polite"></span></div>
+          <div class="score-panel" id="scorePanel" role="status" aria-live="polite">
+            <div class="score-ring"><div><strong id="scoreNumber">0</strong><span> / 10 題</span></div></div>
+            <div class="score-copy"><h3 id="scoreTitle">完成挑戰！</h3><p id="scoreText"></p></div>
+          </div>
+        </form>
+
+        <div class="read-check"><p><strong>已完成測驗。</strong> 確認逐題解說後，就可以提交學習紀錄。</p><button class="btn btn-light mark-read" type="button" aria-pressed="false">○ 標記本節已讀</button></div>
+      </div>
+    </section>
+
+    <section class="section" id="submit">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">SAVE YOUR RECORD</span>
+          <h2>提交學習紀錄</h2>
+          <p>完成測驗後，留下心得並將結果送到 Google 試算表的「記錄」工作表。</p>
+        </div>
+
+        <div class="content-card submit-card">
+          <div>
+            <div class="field"><label for="reflection">學習心得</label><textarea id="reflection" maxlength="500" placeholder="例如：今天我記住了借書最多 4 本、借期 2 週……" required></textarea></div>
+            <p style="margin:5px 0 18px;color:var(--muted);font-size:14px"><span id="reflectionCount">0</span> / 500 字</p>
+            <button class="btn btn-coral" id="submitRecord" type="button" disabled>送出學習紀錄</button>
+            <div class="submit-status" id="submitStatus" aria-live="polite"></div>
+          </div>
+          <aside class="submit-side">
+            <h3>送出前確認</h3>
+            <ul><li>已填寫班級、座號與姓名</li><li>10 題測驗已完成計分</li><li>已填寫學習心得</li></ul>
+            <p><strong>目前成績：</strong><span id="submitScore">尚未計分</span></p>
+            <p style="font-size:14px;color:var(--muted)">提醒：此範本尚未設定正式 Web App URL。完成 Apps Script 部署後，請替換 HTML 程式中的網址。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="learning-progress" aria-live="polite"><span>學習進度</span><div class="learning-dots" id="learningDots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><strong id="learningPercent">0%</strong></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <footer>
+    <p><strong>楊梅高中圖書館新生利用教育</strong></p>
+    <p>閱讀，讓每一次探索都有新的入口。</p>
+    <p class="small">教材內容依「115 學年新生利用教育說明資料」製作</p>
+  </footer>
+
+  <script>
+    'use strict';
+
+    // 完成 Apps Script 部署後，請把 XXXXXXX 替換成實際部署網址。
+    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwJK5NA1Z0_1lLYcKmVqvOht3_ccYPKt7xEWcQaATqD_jD99rc6vWR3kzZF_tSnHvV5/exec';
+
+    const state = {
+      soundOn: false,
+      score: null,
+      graded: false,
+      audioContext: null
+    };
+
+    const $ = (selector, scope = document) => scope.querySelector(selector);
+    const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+
+    function showToast(message) {
+      const toast = $('#toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove('show'), 2300);
+    }
+
+    function tone(frequency = 520, duration = .08, type = 'sine', delay = 0) {
+      if (!state.soundOn) return;
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      state.audioContext ||= new AudioContext();
+      const ctx = state.audioContext;
+      const start = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(frequency, start);
+      gain.gain.setValueAtTime(.0001, start);
+      gain.gain.exponentialRampToValueAtTime(.12, start + .01);
+      gain.gain.exponentialRampToValueAtTime(.0001, start + duration);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + duration + .02);
+    }
+
+    function successSound() {
+      tone(523, .12, 'sine', 0);
+      tone(659, .12, 'sine', .11);
+      tone(784, .18, 'sine', .22);
+    }
+
+    function errorSound() {
+      tone(220, .18, 'triangle', 0);
+      tone(180, .22, 'triangle', .12);
+    }
+
+    $('#soundToggle').addEventListener('click', (event) => {
+      state.soundOn = !state.soundOn;
+      event.currentTarget.setAttribute('aria-pressed', String(state.soundOn));
+      event.currentTarget.querySelector('.sound-label').textContent = state.soundOn ? ' 音效開' : ' 音效';
+      if (state.soundOn) {
+        tone(660, .1);
+        tone(880, .14, 'sine', .1);
+        showToast('音效已開啟');
+      } else {
+        showToast('音效已關閉');
+      }
+    });
+
+    $('#menuBtn').addEventListener('click', (event) => {
+      const nav = $('#siteNav');
+      const open = nav.classList.toggle('open');
+      event.currentTarget.setAttribute('aria-expanded', String(open));
+      event.currentTarget.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+      tone(420, .07);
+    });
+
+    $$('.site-nav a').forEach(link => link.addEventListener('click', () => {
+      $('#siteNav').classList.remove('open');
+      $('#menuBtn').setAttribute('aria-expanded', 'false');
+    }));
+
+    function updateScrollProgress() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? (window.scrollY / max) * 100 : 0;
+      $('#readingBar').style.width = `${Math.min(100, progress)}%`;
+    }
+    addEventListener('scroll', updateScrollProgress, { passive: true });
+    updateScrollProgress();
+
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        $$('.site-nav a').forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+        });
+      });
+    }, { rootMargin: '-35% 0px -55%', threshold: 0 });
+    $$('main section[id]').forEach(section => sectionObserver.observe(section));
+
+    const tabs = $$('.tab-list [role="tab"]');
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+      tabs.forEach(item => item.setAttribute('aria-selected', 'false'));
+      $$('.tab-panel').forEach(panel => panel.hidden = true);
+      tab.setAttribute('aria-selected', 'true');
+      $(`#panel-${tab.dataset.tab}`).hidden = false;
+      tone(540, .07);
+    }));
+
+    $$('.journey-step').forEach(step => step.addEventListener('click', () => {
+      $$('.journey-step').forEach(item => item.classList.remove('active'));
+      step.classList.add('active');
+      $('#journeyDetail').innerHTML = `<p>${step.dataset.detail}</p>`;
+      tone(580, .07);
+    }));
+
+    $$('.filter-btn').forEach(button => button.addEventListener('click', () => {
+      $$('.filter-btn').forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+      const filter = button.dataset.filter;
+      $$('#rulesList article').forEach(card => {
+        card.hidden = filter !== 'all' && card.dataset.category !== filter;
+      });
+      tone(460, .07);
+    }));
+
+    $$('details').forEach(item => item.addEventListener('toggle', () => {
+      if (item.open) tone(500, .06);
+    }));
+
+    function updateLearningProgress() {
+      const buttons = $$('.mark-read');
+      const done = buttons.filter(button => button.getAttribute('aria-pressed') === 'true').length;
+      $$('#learningDots span').forEach((dot, index) => dot.classList.toggle('done', index < done));
+      $('#learningPercent').textContent = `${done * 20}%`;
+    }
+
+    $$('.mark-read').forEach(button => button.addEventListener('click', () => {
+      const complete = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(complete));
+      button.textContent = complete ? '✓ 本節已完成' : '○ 標記本節已讀';
+      complete ? successSound() : tone(360, .08);
+      updateLearningProgress();
+    }));
+
+    const quizForm = $('#quizForm');
+    const questionFields = $$('#quizForm fieldset');
+
+    function updateAnsweredCount() {
+      const answered = questionFields.filter(field => field.querySelector('input:checked')).length;
+      $('#answeredCount').textContent = `已回答 ${answered} / 10`;
+    }
+    quizForm.addEventListener('change', updateAnsweredCount);
+
+    function updateSubmitAvailability() {
+      const identityComplete = ['studentClass', 'seatNumber', 'studentName'].every(id => $(`#${id}`).value.trim());
+      const reflectionComplete = $('#reflection').value.trim().length > 0;
+      $('#submitRecord').disabled = !(state.graded && identityComplete && reflectionComplete);
+    }
+
+    ['studentClass', 'seatNumber', 'studentName'].forEach(id => $(`#${id}`).addEventListener('input', updateSubmitAvailability));
+    $('#reflection').addEventListener('input', event => {
+      $('#reflectionCount').textContent = event.target.value.length;
+      updateSubmitAvailability();
+    });
+
+    quizForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const unanswered = questionFields.filter(field => !field.querySelector('input:checked'));
+      if (unanswered.length) {
+        $('#quizMessage').textContent = `還有 ${unanswered.length} 題未作答。`;
+        unanswered[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        unanswered[0].querySelector('input').focus({ preventScroll: true });
+        errorSound();
+        return;
+      }
+
+      let score = 0;
+      questionFields.forEach(field => {
+        const selected = field.querySelector('input:checked');
+        const correct = selected.value === field.dataset.answer;
+        field.classList.toggle('correct', correct);
+        field.classList.toggle('wrong', !correct);
+        const feedback = field.querySelector('.feedback');
+        feedback.textContent = `${correct ? '答對了！' : '再複習一下：'} ${field.dataset.explain}`;
+        feedback.style.color = correct ? 'var(--green)' : '#a82d24';
+        if (correct) score += 1;
+      });
+
+      state.score = score;
+      state.graded = true;
+      $('#quizMessage').textContent = '';
+      $('#scoreNumber').textContent = score;
+      $('#submitScore').textContent = `${score} / 10 題`;
+      const title = score === 10 ? '滿分！你是圖書館達人！' : score >= 8 ? '太棒了，觀念很扎實！' : score >= 6 ? '完成挑戰，再複習一下！' : '別灰心，回頭探索一次吧！';
+      const text = score === 10 ? '所有規則都答對了，帶著這份知識展開高中閱讀生活吧。' : `你答對 ${score} 題。逐題解說已顯示，修正觀念後也可以重新挑戰。`;
+      $('#scoreTitle').textContent = title;
+      $('#scoreText').textContent = text;
+      $('#scorePanel').classList.add('show');
+      $('#scorePanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (score === 10) launchConfetti();
+      successSound();
+      updateSubmitAvailability();
+    });
+
+    $('#resetQuiz').addEventListener('click', () => {
+      quizForm.reset();
+      state.score = null;
+      state.graded = false;
+      questionFields.forEach(field => {
+        field.classList.remove('correct', 'wrong');
+        field.querySelector('.feedback').textContent = '';
+      });
+      $('#answeredCount').textContent = '已回答 0 / 10';
+      $('#quizMessage').textContent = '';
+      $('#scorePanel').classList.remove('show');
+      $('#submitScore').textContent = '尚未計分';
+      updateSubmitAvailability();
+      tone(340, .08);
+    });
+
+    function launchConfetti() {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const box = $('#confetti');
+      box.innerHTML = '';
+      const colors = ['#ffd85a', '#19b5d8', '#f2685b', '#7357c7', '#16856b'];
+      for (let i = 0; i < 54; i += 1) {
+        const piece = document.createElement('i');
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.background = colors[i % colors.length];
+        piece.style.setProperty('--drift', `${(Math.random() - .5) * 180}px`);
+        piece.style.animationDelay = `${Math.random() * .45}s`;
+        piece.style.animationDuration = `${1.4 + Math.random() * 1.1}s`;
+        box.appendChild(piece);
+      }
+      setTimeout(() => box.innerHTML = '', 3000);
+    }
+
+    $('#submitRecord').addEventListener('click', async event => {
+      const button = event.currentTarget;
+      const status = $('#submitStatus');
+      const values = {
+        studentClass: $('#studentClass').value.trim(),
+        seatNumber: $('#seatNumber').value.trim(),
+        studentName: $('#studentName').value.trim(),
+        correctCount: String(state.score ?? 0),
+        totalCount: '10',
+        reflection: $('#reflection').value.trim(),
+        submittedAt: new Date().toISOString()
+      };
+
+      if (!values.studentClass || !values.seatNumber || !values.studentName || !values.reflection || !state.graded) {
+        status.className = 'submit-status error';
+        status.textContent = '請先填妥個人資料與心得，並完成測驗計分。';
+        errorSound();
+        return;
+      }
+
+      if (GAS_WEB_APP_URL.includes('XXXXXXX')) {
+        status.className = 'submit-status error';
+        status.textContent = '尚未設定 Apps Script Web App URL，請先依下方步驟完成部署與替換。';
+        errorSound();
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = '傳送中…';
+      status.className = 'submit-status';
+      status.textContent = '正在安全地送出學習紀錄…';
+
+      try {
+        const response = await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          body: new URLSearchParams(values)
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const result = await response.json().catch(() => ({ ok: true }));
+        if (result.ok === false) throw new Error(result.message || '寫入失敗');
+        status.className = 'submit-status success';
+        status.textContent = '✓ 已成功提交！你的學習紀錄已送出。';
+        button.textContent = '已提交';
+        successSound();
+      } catch (error) {
+        status.className = 'submit-status error';
+        status.textContent = `提交失敗，請檢查 Web App 部署權限或網路連線後再試。`;
+        button.disabled = false;
+        button.textContent = '重新送出學習紀錄';
+        errorSound();
+        console.error(error);
+      }
+    });
+
+  </script>
+</body>
+</html>
